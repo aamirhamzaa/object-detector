@@ -36,12 +36,12 @@ def main():
             
             frame_count += 1
             
-            bottle_count, boxes = detector.detect_with_smoothing(frame)
+            bottle_count, boxes, total_count = detector.detect_with_smoothing(frame)
             
-            frame = draw_detections(frame, boxes, bottle_count)
+            frame = draw_detections(frame, boxes, bottle_count, total_count)
             
             if frame_count % 30 == 0:
-                print(f"Frames processed: {frame_count} | Bottles detected: {bottle_count}")
+                print(f"Frames processed: {frame_count} | Current: {bottle_count} | Total Count: {total_count}")
             
             cv2.imshow('Bottle Detection System', frame)
             
@@ -58,6 +58,7 @@ def main():
         cv2.destroyAllWindows()
         print("Camera released and windows closed")
         print(f"Total frames processed: {frame_count}")
+        print(f"TOTAL BOTTLES COUNTED: {detector.total_count}")
 
 
 if __name__ == "__main__":

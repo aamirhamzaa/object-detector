@@ -2,7 +2,7 @@ import cv2
 from config import *
 
 
-def draw_detections(frame, boxes, count):
+def draw_detections(frame, boxes, count, total_count):
     for box in boxes:
         x, y, w, h = box
         cv2.rectangle(frame, (x, y), (x + w, y + h), BOX_COLOR, BOX_THICKNESS)
@@ -29,9 +29,9 @@ def draw_detections(frame, boxes, count):
             FONT_THICKNESS
         )
     
-    counter_text = f"Bottles Detected: {count}"
+    counter_text = f"Current: {count} | Total: {total_count}"
     
-    text_size, _ = cv2.getTextSize(counter_text, FONT, 1.2, 3)
+    text_size, _ = cv2.getTextSize(counter_text, FONT, 1.0, 3)
     
     cv2.rectangle(
         frame,
@@ -54,7 +54,7 @@ def draw_detections(frame, boxes, count):
         counter_text,
         (20, text_size[1] + 20),
         FONT,
-        1.2,
+        1.0,
         (255, 255, 255),
         3
     )
